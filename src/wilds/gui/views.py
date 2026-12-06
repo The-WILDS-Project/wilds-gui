@@ -29,8 +29,8 @@ def sidebar(page: str, group: str | None = None) -> list[dict]:
     ]
     label, icon = ENGINEERING
     children = [
-        {"label": l, "icon": i, "url": reverse("io_engineering_page", args=[slug]), "active": group == "engineering" and slug == page}
-        for slug, l, i in ENGINEERING_PAGES
+        {"label": text, "icon": i, "url": reverse("io_engineering_page", args=[slug]), "active": group == "engineering" and slug == page}
+        for slug, text, i in ENGINEERING_PAGES
     ]
     items.append({"id": "engineering", "label": label, "icon": icon, "children": children, "active": group == "engineering"})
     return items
